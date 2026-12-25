@@ -551,7 +551,7 @@ func (m *mscalendar) GetCalendarEvents(user *User, start, end time.Time, exclude
 	}
 
 	if excludeDeclined {
-		events = m.excludeDeclinedEvents(events)
+		events = ExcludeDeclinedEvents(events)
 	}
 
 	return &remote.ViewCalendarResponse{

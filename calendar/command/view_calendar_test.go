@@ -41,6 +41,13 @@ func TestViewCalendar(t *testing.T) {
 						Start:   remote.NewDateTime(start, "UTC"),
 						End:     remote.NewDateTime(end, "UTC"),
 					},
+					{
+						ID:             "declined",
+						Subject:        "Declined meeting",
+						Start:          remote.NewDateTime(start, "UTC"),
+						End:            remote.NewDateTime(end, "UTC"),
+						ResponseStatus: &remote.EventResponseStatus{Response: remote.EventResponseStatusDeclined},
+					},
 				}
 				mscal.EXPECT().ViewCalendar(gomock.Any(), gomock.Any(), gomock.Any()).Return(events, nil).Times(1)
 				mscal.EXPECT().GetUserTimeFormat("mockUserID").Return(views.TimeFormat24Hour).Times(1)
@@ -49,6 +56,7 @@ func TestViewCalendar(t *testing.T) {
 				require.NoError(t, err)
 				require.False(t, isUserErr)
 				require.Contains(t, output, "Team Sync")
+				require.NotContains(t, output, "Declined meeting")
 				require.Contains(t, output, "14:30")
 				require.Contains(t, output, "15:30")
 			},

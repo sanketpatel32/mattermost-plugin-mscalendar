@@ -46,7 +46,8 @@ func (m *mscalendar) getTodayCalendarEvents(user *User, now time.Time, timezone 
 	return m.client.GetDefaultCalendarView(user.Remote.ID, from, to)
 }
 
-func (m *mscalendar) excludeDeclinedEvents(events []*remote.Event) (result []*remote.Event) {
+// ExcludeDeclinedEvents returns events that the user has not declined.
+func ExcludeDeclinedEvents(events []*remote.Event) (result []*remote.Event) {
 	for ix, evt := range events {
 		if evt.ResponseStatus == nil || evt.ResponseStatus.Response != remote.EventResponseStatusDeclined {
 			result = append(result, events[ix])

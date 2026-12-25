@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/mattermost/mattermost-plugin-mscalendar/calendar/engine"
 	"github.com/mattermost/mattermost-plugin-mscalendar/calendar/engine/views"
 	"github.com/mattermost/mattermost-plugin-mscalendar/calendar/store"
 )
@@ -28,6 +29,6 @@ func (c *Command) viewCalendar(_ ...string) (string, bool, error) {
 	}
 
 	timeFormat := c.Engine.GetUserTimeFormat(c.user().MattermostUserID)
-	out, err := views.RenderCalendarView(events, tz, timeFormat)
+	out, err := views.RenderCalendarView(engine.ExcludeDeclinedEvents(events), tz, timeFormat)
 	return out, false, err
 }

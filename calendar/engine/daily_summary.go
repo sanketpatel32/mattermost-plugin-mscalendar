@@ -237,7 +237,7 @@ func (m *mscalendar) GetDaySummaryForUser(day time.Time, user *User) (string, er
 		return "Failed to get calendar events", err
 	}
 
-	events := m.excludeDeclinedEvents(calendarData)
+	events := ExcludeDeclinedEvents(calendarData)
 
 	timeFormat := m.GetUserTimeFormat(user.MattermostUserID)
 	messageString, err := views.RenderCalendarView(events, timezone, timeFormat)
